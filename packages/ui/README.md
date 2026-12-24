@@ -1,11 +1,11 @@
-# @fuyaoplus/ui
+# @fuyao-plus/ui
 
 基于 Vue 3 + Element Plus 的业务组件库。主题色跟随宿主、内置国际化。
 
 ## 安装
 
 ```bash
-pnpm add @fuyaoplus/ui element-plus vue
+pnpm add @fuyao-plus/ui element-plus vue
 ```
 
 ## 快速开始
@@ -13,8 +13,8 @@ pnpm add @fuyaoplus/ui element-plus vue
 ```ts
 import { createApp } from 'vue'
 import ElementPlus from 'element-plus'
-import FuyaoUI from '@fuyaoplus/ui'
-import '@fuyaoplus/ui/style.css'
+import FuyaoUI from '@fuyao-plus/ui'
+import '@fuyao-plus/ui/style.css'
 import App from './App.vue'
 
 createApp(App).use(ElementPlus).use(FuyaoUI).mount('#app')
@@ -24,8 +24,8 @@ createApp(App).use(ElementPlus).use(FuyaoUI).mount('#app')
 
 ```vue
 <script setup lang="ts">
-import { FyConfigProvider } from '@fuyaoplus/ui'
-import en from '@fuyaoplus/ui/locale/en'
+import { FyConfigProvider } from '@fuyao-plus/ui'
+import en from '@fuyao-plus/ui/locale/en'
 </script>
 
 <template>
@@ -38,7 +38,7 @@ import en from '@fuyaoplus/ui/locale/en'
 也可用 `useFyLocale()` 在任意组件内取词：
 
 ```ts
-import { useFyLocale } from '@fuyaoplus/ui'
+import { useFyLocale } from '@fuyao-plus/ui'
 const { t } = useFyLocale()
 t('fy.select.placeholder') // 'Please select'（在 en Provider 下）
 ```

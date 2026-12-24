@@ -6,8 +6,8 @@
   "description": "Fuyao UI — Vue 3 + Element Plus component library and utilities (monorepo).",
   "scripts": {
     "build": "pnpm -r --filter \"./packages/*\" build",
-    "build:utils": "pnpm --filter @fuyaoplus/utils build",
-    "build:ui": "pnpm --filter @fuyaoplus/ui build",
+    "build:utils": "pnpm --filter @fuyao-plus/utils build",
+    "build:ui": "pnpm --filter @fuyao-plus/ui build",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test:run",
     "lint": "eslint .",

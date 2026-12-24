@@ -3,7 +3,7 @@
 ## 安装
 
 ```bash
-pnpm add @fuyaoplus/ui element-plus vue
+pnpm add @fuyao-plus/ui element-plus vue
 ```
 
 ## 全局注册
@@ -11,8 +11,8 @@ pnpm add @fuyaoplus/ui element-plus vue
 ```ts
 import { createApp } from 'vue'
 import ElementPlus from 'element-plus'
-import FuyaoUI from '@fuyaoplus/ui'
-import '@fuyaoplus/ui/style.css'
+import FuyaoUI from '@fuyao-plus/ui'
+import '@fuyao-plus/ui/style.css'
 import App from './App.vue'
 
 createApp(App).use(ElementPlus).use(FuyaoUI).mount('#app')
@@ -21,7 +21,7 @@ createApp(App).use(ElementPlus).use(FuyaoUI).mount('#app')
 ## 按需引入
 
 ```ts
-import { FyButton, FyConfigProvider, en } from '@fuyaoplus/ui'
+import { FyButton, FyConfigProvider, en } from '@fuyao-plus/ui'
 ```
 
 ## 国际化
@@ -30,8 +30,8 @@ import { FyButton, FyConfigProvider, en } from '@fuyaoplus/ui'
 
 ```vue
 <script setup lang="ts">
-import { FyConfigProvider } from '@fuyaoplus/ui'
-import en from '@fuyaoplus/ui/locale/en'
+import { FyConfigProvider } from '@fuyao-plus/ui'
+import en from '@fuyao-plus/ui/locale/en'
 </script>
 
 <template>
@@ -44,7 +44,7 @@ import en from '@fuyaoplus/ui/locale/en'
 组件内取词：
 
 ```ts
-import { useFyLocale } from '@fuyaoplus/ui'
+import { useFyLocale } from '@fuyao-plus/ui'
 const { t } = useFyLocale()
 t('fy.select.placeholder')
 ```

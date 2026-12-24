@@ -8,7 +8,7 @@ const { Layout } = DefaultTheme
   <Layout>
     <!-- 顶栏版本徽章 -->
     <template #nav-bar-content-after>
-      <a class="fy-ver" href="https://www.npmjs.com/package/@fuyaoplus/ui" target="_blank" rel="noreferrer">
+      <a class="fy-ver" href="https://www.npmjs.com/package/@fuyao-plus/ui" target="_blank" rel="noreferrer">
         v0.0.0
       </a>
     </template>

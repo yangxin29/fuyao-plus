@@ -9,8 +9,8 @@ export default defineConfig({
   vite: {
     resolve: {
       alias: {
-        '@fuyaoplus/ui': `${uiSrc}/index.ts`,
-        '@fuyaoplus/utils': `${utilsSrc}/index.ts`,
+        '@fuyao-plus/ui': `${uiSrc}/index.ts`,
+        '@fuyao-plus/utils': `${utilsSrc}/index.ts`,
       },
     },
   },

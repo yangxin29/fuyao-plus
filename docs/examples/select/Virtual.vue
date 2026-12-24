@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { FySelect } from '@fuyaoplus/ui'
+import { FySelect } from '@fuyao-plus/ui'
 
 const value = ref<number>()
 // 一万条 SKU，开启 virtual 后仅渲染可视区域节点，滚动依然流畅
