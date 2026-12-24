@@ -1,12 +1,12 @@
 # Button 按钮
 
-`@fuyao/ui` 的示例组件，用于演示「主题跟随 + 国际化」两条底座。
+`@fuyao-plus/ui` 的示例组件，用于演示「主题跟随 + 国际化」两条底座。
 
 ## 基础用法
 
 ```vue
 <script setup lang="ts">
-import { FyButton } from '@fuyao/ui'
+import { FyButton } from '@fuyao-plus/ui'
 </script>
 
 <template>

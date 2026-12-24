@@ -9,13 +9,13 @@ export default defineConfig({
   vite: {
     resolve: {
       alias: {
-        '@fuyao/ui': `${uiSrc}/index.ts`,
-        '@fuyao/utils': `${utilsSrc}/index.ts`,
+        '@fuyao-plus/ui': `${uiSrc}/index.ts`,
+        '@fuyao-plus/utils': `${utilsSrc}/index.ts`,
       },
     },
   },
-  // 部署到 GitHub Pages 时改成你的仓库名，如 '/fuyao-ui/'
-  base: '/fuyao-ui/',
+  // 部署到 GitHub Pages 时改成你的仓库名，如 '/fuyao-plus/'
+  base: '/fuyao-plus/',
   lang: 'zh-CN',
   title: 'Fuyao UI',
   description: '基于 Vue 3 + Element Plus 的业务组件库，主题跟随宿主、内置国际化。',
@@ -58,7 +58,7 @@ export default defineConfig({
       ],
     },
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/yangxin29/fuyao-ui' },
+      { icon: 'github', link: 'https://github.com/yangxin29/fuyao-plus' },
     ],
   },
 })

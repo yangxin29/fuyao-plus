@@ -1,5 +1,5 @@
 {
-  "name": "@fuyao/utils",
+  "name": "@fuyao-plus/utils",
   "version": "0.0.0",
   "type": "module",
   "description": "Framework-agnostic utility functions for Fuyao (zero dependencies).",

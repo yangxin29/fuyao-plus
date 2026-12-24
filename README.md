@@ -4,11 +4,11 @@
 
 ## 在线文档与演示
 
-- 📖 **在线文档 / 组件手册**：<https://yangxin29.github.io/fuyao-ui/>
-- 🚀 **快速上手**：<https://yangxin29.github.io/fuyao-ui/guide/getting-started.html>
-- 🎛️ **FySelect 交互演示**（远程搜索 / 分页 / 表格 / 虚拟滚动 / 国际化）：<https://yangxin29.github.io/fuyao-ui/components/select.html>
+- 📖 **在线文档 / 组件手册**：<https://yangxin29.github.io/fuyao-plus/>
+- 🚀 **快速上手**：<https://yangxin29.github.io/fuyao-plus/guide/getting-started.html>
+- 🎛️ **FySelect 交互演示**（远程搜索 / 分页 / 表格 / 虚拟滚动 / 国际化）：<https://yangxin29.github.io/fuyao-plus/components/select.html>
 
-- **包**：`@fuyao/ui`（组件） · `@fuyao/utils`（零框架依赖的纯函数工具）
+- **包**：`@fuyao-plus/ui`（组件） · `@fuyao-plus/utils`（零框架依赖的纯函数工具）
 - **仓库形态**：pnpm workspace 单仓多包，两个包各自独立版本、独立发布
 - **License**：MIT
 
@@ -20,14 +20,14 @@
 ## 目录结构
 
 ```
-fuyao-ui/
+fuyao-plus/
 ├── packages/
-│   ├── ui/          # @fuyao/ui   Vue3 + Element Plus 组件
+│   ├── ui/          # @fuyao-plus/ui   Vue3 + Element Plus 组件
 │   │   └── src/
 │   │       ├── styles/tokens.css        # --fy-* 回落 --el-*
 │   │       ├── locales/                 # zh-cn / en + FyConfigProvider + useFyLocale
 │   │       └── components/FyButton/     # 示例组件（跑通整条链）
-│   └── utils/       # @fuyao/utils  纯 TS，零框架依赖
+│   └── utils/       # @fuyao-plus/utils  纯 TS，零框架依赖
 ├── playground/      # 本地调试台（验证主题切换 + 语言切换）
 ├── docs/            # VitePress 文档站
 └── .github/workflows/  # ci / release / pages
@@ -46,9 +46,9 @@ pnpm docs:dev   # 启动文档站
 ## 使用示例
 
 ```ts
-import { FyButton, FyConfigProvider } from '@fuyao/ui'
-import zhCn from '@fuyao/ui/locale/zh-cn'
-import '@fuyao/ui/style.css'
+import { FyButton, FyConfigProvider } from '@fuyao-plus/ui'
+import zhCn from '@fuyao-plus/ui/locale/zh-cn'
+import '@fuyao-plus/ui/style.css'
 ```
 
 ```vue

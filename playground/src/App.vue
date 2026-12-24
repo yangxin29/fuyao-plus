@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { FyButton, FyConfigProvider, FySelect, en, zhCn } from '@fuyao/ui'
-import { formatMoney } from '@fuyao/utils'
+import { FyButton, FyConfigProvider, FySelect, en, zhCn } from '@fuyao-plus/ui'
+import { formatMoney } from '@fuyao-plus/utils'
 import { ref } from 'vue'
 
 const locale = ref(zhCn)
@@ -72,7 +72,7 @@ function setTheme(color: string) {
       </section>
 
       <section>
-        <h3>@fuyao/utils</h3>
+        <h3>@fuyao-plus/utils</h3>
         <p>{{ formatMoney(1234567.891, { symbol: '¥' }) }}</p>
       </section>
     </div>

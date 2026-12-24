@@ -86,10 +86,10 @@ importers:
 
   playground:
     dependencies:
-      '@fuyao/ui':
+      '@fuyao-plus/ui':
         specifier: workspace:*
         version: link:../packages/ui
-      '@fuyao/utils':
+      '@fuyao-plus/utils':
         specifier: workspace:*
         version: link:../packages/utils
       element-plus:

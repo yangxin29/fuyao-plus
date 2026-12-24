@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { FyConfigProvider, FySelect, en, zhCn } from '@fuyao/ui'
+import { FyConfigProvider, FySelect, en, zhCn } from '@fuyao-plus/ui'
 
 const value = ref<number>()
 const locale = ref(zhCn)

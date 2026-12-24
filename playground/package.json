@@ -9,8 +9,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fuyao/ui": "workspace:*",
-    "@fuyao/utils": "workspace:*",
+    "@fuyao-plus/ui": "workspace:*",
+    "@fuyao-plus/utils": "workspace:*",
     "element-plus": "^2.9.1",
     "vue": "^3.5.13"
   },

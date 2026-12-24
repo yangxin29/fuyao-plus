@@ -1,13 +1,13 @@
 {
-  "name": "fuyao-ui",
+  "name": "fuyao-plus",
   "version": "0.0.0",
   "private": true,
   "type": "module",
   "description": "Fuyao UI — Vue 3 + Element Plus component library and utilities (monorepo).",
   "scripts": {
     "build": "pnpm -r --filter \"./packages/*\" build",
-    "build:utils": "pnpm --filter @fuyao/utils build",
-    "build:ui": "pnpm --filter @fuyao/ui build",
+    "build:utils": "pnpm --filter @fuyao-plus/utils build",
+    "build:ui": "pnpm --filter @fuyao-plus/ui build",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test:run",
     "lint": "eslint .",

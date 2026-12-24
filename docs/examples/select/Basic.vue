@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { FySelect } from '@fuyao/ui'
+import { FySelect } from '@fuyao-plus/ui'
 
 const value = ref<number>()
 const options = [

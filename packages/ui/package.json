@@ -1,5 +1,5 @@
 {
-  "name": "@fuyao/ui",
+  "name": "@fuyao-plus/ui",
   "version": "0.0.0",
   "type": "module",
   "description": "Vue 3 + Element Plus business component library by Fuyao. Theme follows host, built-in i18n.",
