@@ -1,0 +1,34 @@
+{
+  "name": "fuyao-ui",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Fuyao UI — Vue 3 + Element Plus component library and utilities (monorepo).",
+  "scripts": {
+    "build": "pnpm -r --filter \"./packages/*\" build",
+    "build:utils": "pnpm --filter @fuyao/utils build",
+    "build:ui": "pnpm --filter @fuyao/ui build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test:run",
+    "lint": "eslint .",
+    "lint:style": "stylelint \"packages/ui/src/**/*.{vue,css,scss}\"",
+    "dev": "pnpm --filter playground dev",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "pnpm build && changeset publish"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.27.9",
+    "@element-plus/icons-vue": "^2.3.1",
+    "element-plus": "^2.9.1",
+    "eslint": "^9.17.0",
+    "stylelint": "^16.11.0",
+    "stylelint-config-standard": "^36.0.1",
+    "typescript": "~5.6.3",
+    "vitepress": "^1.5.0",
+    "vue": "^3.5.13"
+  }
+}

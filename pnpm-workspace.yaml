@@ -1,0 +1,9 @@
+packages:
+  - 'packages/*'
+  - 'playground'
+
+# pnpm 12+：allowBuilds 放行需要执行 postinstall 的依赖构建脚本
+allowBuilds:
+  esbuild: true
+  '@parcel/watcher': true
+  vue-demi: true

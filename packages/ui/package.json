@@ -1,0 +1,53 @@
+{
+  "name": "@fuyao/ui",
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Vue 3 + Element Plus business component library by Fuyao. Theme follows host, built-in i18n.",
+  "keywords": ["vue", "vue3", "component-library", "element-plus", "fuyao", "ui", "i18n"],
+  "license": "MIT",
+  "sideEffects": ["**/*.css", "**/*.scss", "**/*.vue"],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./style.css": "./dist/style.css",
+    "./locale/zh-cn": {
+      "types": "./dist/locales/zh-cn.d.ts",
+      "import": "./dist/locales/zh-cn.js"
+    },
+    "./locale/en": {
+      "types": "./dist/locales/en.d.ts",
+      "import": "./dist/locales/en.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "README.md"],
+  "scripts": {
+    "build": "vite build --config vite.lib.config.ts && vue-tsc -p tsconfig.build.json",
+    "typecheck": "vue-tsc --noEmit",
+    "test": "vitest",
+    "test:run": "vitest run"
+  },
+  "peerDependencies": {
+    "vue": ">=3.5.0",
+    "element-plus": ">=2.9.0",
+    "@element-plus/icons-vue": ">=2.3.0"
+  },
+  "devDependencies": {
+    "@element-plus/icons-vue": "^2.3.1",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "@vue/test-utils": "^2.6.0",
+    "element-plus": "^2.9.1",
+    "happy-dom": "^21.0.4",
+    "sass": "^1.83.0",
+    "typescript": "~5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.9",
+    "vue": "^3.5.13",
+    "vue-tsc": "^2.1.10"
+  }
+}

@@ -1,0 +1,19 @@
+/**
+ * Fuiou UI 设计 Token
+ *
+ * 原则：库内组件只引用 --fy-* 变量；每个 --fy-* 的默认值回落到对应的
+ * Element Plus 标准变量（--el-*），再回落到一个兜底值。
+ * 这样宿主只要设置 --el-color-primary，库就自动跟随主题；
+ * 也可显式覆盖 --fy-* 做更细粒度控制；运行时改这些变量即可换肤/暗黑。
+ */
+:root {
+  --fy-color-primary: var(--el-color-primary, #07c160);
+  --fy-color-primary-hover: var(--el-color-primary-light-3, #34c878);
+  --fy-color-danger: var(--el-color-danger, #f56c6c);
+  --fy-text-primary: var(--el-text-color-primary, #303133);
+  --fy-text-secondary: var(--el-text-color-secondary, #909399);
+  --fy-border-color: var(--el-border-color, #dcdfe6);
+  --fy-bg-color: var(--el-bg-color, #ffffff);
+  --fy-radius: var(--el-border-radius-base, 4px);
+  --fy-font-size: var(--el-font-size-base, 14px);
+}

@@ -1,0 +1,20 @@
+# 构建产物
+dist/
+node_modules/
+*.local
+
+# 类型/缓存
+*.tsbuildinfo
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+
+# 测试/覆盖率
+coverage/
+
+# 编辑器/系统
+.idea/
+.vscode/
+.DS_Store
+
+# changesets 预发布状态
+.changeset/pre.json
