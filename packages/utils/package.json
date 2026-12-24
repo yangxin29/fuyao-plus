@@ -1,9 +1,13 @@
 {
   "name": "@fuyao-plus/utils",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "type": "module",
   "description": "Framework-agnostic utility functions for Fuyao (zero dependencies).",
-  "keywords": ["utils", "fuyao", "helpers"],
+  "keywords": [
+    "utils",
+    "fuyao",
+    "helpers"
+  ],
   "license": "MIT",
   "sideEffects": false,
   "main": "./dist/index.cjs",
@@ -16,7 +20,10 @@
       "require": "./dist/index.cjs"
     }
   },
-  "files": ["dist", "README.md"],
+  "files": [
+    "dist",
+    "README.md"
+  ],
   "scripts": {
     "build": "tsup",
     "typecheck": "tsc --noEmit",
