@@ -18,5 +18,5 @@ features:
   - title: 内置国际化
     details: FyConfigProvider 注入 locale，useFyLocale 取词，宿主可复用既有词表。
   - title: 单仓多包
-    details: "@fuyao-plus/ui 与 @fuyao-plus/utils 独立版本、独立发布，utils 零框架依赖。"
+    details: "@fuyaoplus/ui 与 @fuyaoplus/utils 独立版本、独立发布，utils 零框架依赖。"
 ---

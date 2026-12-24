@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { FySelect } from '@fuyao-plus/ui'
+import { FySelect } from '@fuyaoplus/ui'
 
 const value = ref<string>()
 const rows = [

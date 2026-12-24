@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { FySelect } from '@fuyao-plus/ui'
+import { FySelect } from '@fuyaoplus/ui'
 
 const value = ref<number>()
 const cities = ['北京', '上海', '广州', '深圳', '杭州', '成都', '武汉', '西安']

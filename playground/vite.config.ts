@@ -12,8 +12,8 @@ export default defineConfig({
   plugins: [vue()],
   resolve: {
     alias: {
-      '@fuyao-plus/ui': resolve(uiSrc, 'index.ts'),
-      '@fuyao-plus/utils': resolve(utilsSrc, 'index.ts'),
+      '@fuyaoplus/ui': resolve(uiSrc, 'index.ts'),
+      '@fuyaoplus/utils': resolve(utilsSrc, 'index.ts'),
     },
   },
 })
