@@ -9,6 +9,11 @@
     "helpers"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yangxin29/fuyao-plus.git",
+    "directory": "packages/utils"
+  },
   "sideEffects": false,
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",

@@ -13,6 +13,11 @@
     "i18n"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yangxin29/fuyao-plus.git",
+    "directory": "packages/ui"
+  },
   "sideEffects": [
     "**/*.css",
     "**/*.scss",
