@@ -2,6 +2,12 @@
 
 > 基于 Vue 3 + Element Plus 的企业级业务组件库与工具集。主题色跟随宿主项目（`--fy-*` 回落 `--el-*`），内置国际化（`FyConfigProvider`），零硬编码颜色与文案。
 
+## 在线文档与演示
+
+- 📖 **在线文档 / 组件手册**：<https://yangxin29.github.io/fuyao-ui/>
+- 🚀 **快速上手**：<https://yangxin29.github.io/fuyao-ui/guide/getting-started.html>
+- 🎛️ **FySelect 交互演示**（远程搜索 / 分页 / 表格 / 虚拟滚动 / 国际化）：<https://yangxin29.github.io/fuyao-ui/components/select.html>
+
 - **包**：`@fuyao/ui`（组件） · `@fuyao/utils`（零框架依赖的纯函数工具）
 - **仓库形态**：pnpm workspace 单仓多包，两个包各自独立版本、独立发布
 - **License**：MIT
