@@ -3,6 +3,9 @@ dist/
 node_modules/
 *.local
 
+# 临时日志
+*.log
+
 # 类型/缓存
 *.tsbuildinfo
 docs/.vitepress/cache/

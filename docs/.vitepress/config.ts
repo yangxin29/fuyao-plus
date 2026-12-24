@@ -58,7 +58,7 @@ export default defineConfig({
       ],
     },
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/OWNER/fuyao-ui' },
+      { icon: 'github', link: 'https://github.com/yangxin29/fuyao-ui' },
     ],
   },
 })
