@@ -24,6 +24,10 @@ const zhCn: FyLocale = {
       closeConfirmOk: '仍然关闭',
       closeConfirmCancel: '继续编辑',
     },
+    table: {
+      more: '更多',
+      action: '操作',
+    },
   },
 }
 

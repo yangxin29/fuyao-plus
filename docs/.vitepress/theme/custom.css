@@ -71,6 +71,12 @@
   align-items: center;
   padding: 20px 16px;
 }
+/* flex item 默认 min-width:auto 不会被压窄，宽表格会把卡片撑破正文列；
+   放开收缩并允许横向滚动，让 el-table 等在容器内自适应而非溢出 */
+.fy-demo__canvas > * {
+  min-width: 0;
+  max-width: 100%;
+}
 .fy-demo__code {
   margin: 0;
   padding: 14px 16px;

@@ -24,6 +24,10 @@ export interface FyLocaleMessages {
     closeConfirmOk: string
     closeConfirmCancel: string
   }
+  table: {
+    more: string
+    action: string
+  }
 }
 
 export interface FyLocale {

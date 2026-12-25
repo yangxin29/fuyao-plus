@@ -1,0 +1,5 @@
+---
+"@fuyao-plus/ui": minor
+---
+
+feat(ui): add `FyTable` component — an `el-table` based data table that renders columns from a config array and, given an `api`, internally reuses `useTable` to handle pagination, loading, empty state, race-safe fetching, selection and index column out of the box; also supports a controlled `data` mode. Built-in `money`/`date` cell formatters, per-column slots and an action column supporting configured `actions` (per-row `ifShow`/`disabled`, Element Plus icon via `icon` or an `#action-icon` slot, overflow collapse into a `···` dropdown via `action-max`, configurable `action-fixed`, i18n column title) plus an `#action` escape hatch; api-mode failures are surfaced through an `@error` event. It is a generic component (`FyTable<T>`, defaulting to `Record<string, any>`) so column `formatter`, action `ifShow`/`disabled`/`onClick` and row events are typed against the consumer's row model. Theming follows the host and empty text goes through the built-in locale. Any unlisted el-table prop can be passed through via `table-attrs` and any el-table event is auto-forwarded, so the whole Element Plus table API stays reachable.

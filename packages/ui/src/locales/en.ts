@@ -24,6 +24,10 @@ const en: FyLocale = {
       closeConfirmOk: 'Close anyway',
       closeConfirmCancel: 'Keep editing',
     },
+    table: {
+      more: 'More',
+      action: 'Actions',
+    },
   },
 }
 

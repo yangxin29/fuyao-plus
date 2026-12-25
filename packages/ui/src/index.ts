@@ -3,18 +3,27 @@ import { FyButton } from './components/FyButton'
 import { FyConfigProvider } from './components/FyConfigProvider'
 import { FySelect } from './components/FySelect'
 import { FyModal, isDirtyValue, useFyModalForm } from './components/FyModal'
+import { FyTable } from './components/FyTable'
 import { useCountUp } from './composables/useCountUp'
+import { useTable } from './composables/useTable'
 import './styles/tokens.css'
 
-export { FyButton, FyConfigProvider, FySelect, FyModal }
+export { FyButton, FyConfigProvider, FySelect, FyModal, FyTable }
 export * from './components/FySelect/types'
 export * from './components/FyModal/types'
-export { isDirtyValue, useFyModalForm, useCountUp }
+export * from './components/FyTable/types'
+export { isDirtyValue, useFyModalForm, useCountUp, useTable }
 export type {
   UseCountUpOptions,
   UseCountUpReturn,
   FyCountUpEasing,
 } from './composables/useCountUp'
+export type {
+  UseTableOptions,
+  UseTableReturn,
+  FyTableApi,
+  FyTableResult,
+} from './composables/useTable'
 export type { FyDirtyOptions, FyModalForm } from './components/FyModal'
 export * from './locales'
 // 内置语言包同时从主入口导出（子路径 @fuyao-plus/ui/locale/* 亦可按需引入）
@@ -28,5 +37,6 @@ export default {
     app.component('FyConfigProvider', FyConfigProvider)
     app.component('FySelect', FySelect)
     app.component('FyModal', FyModal)
+    app.component('FyTable', FyTable)
   },
 }

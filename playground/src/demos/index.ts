@@ -2,6 +2,8 @@ import type { Component } from 'vue'
 import FySelectDemo from './FySelectDemo.vue'
 import FyModalDemo from './FyModalDemo.vue'
 import FyCountUpDemo from './FyCountUpDemo.vue'
+import FyTableDemo from './FyTableDemo.vue'
+import UseTableDemo from './UseTableDemo.vue'
 import UtilsDemo from './UtilsDemo.vue'
 
 export interface DemoEntry {
@@ -23,5 +25,7 @@ export const demos: DemoEntry[] = [
   { key: 'select', label: 'FySelect 选择器', component: FySelectDemo },
   { key: 'modal', label: 'FyModal 弹窗', component: FyModalDemo },
   { key: 'countup', label: 'useCountUp 数字滚动', component: FyCountUpDemo },
+  { key: 'fy-table', label: 'FyTable 表格', component: FyTableDemo },
+  { key: 'table', label: 'useTable 表格编排', component: UseTableDemo },
   { key: 'utils', label: 'Utils 工具', component: UtilsDemo },
 ]
