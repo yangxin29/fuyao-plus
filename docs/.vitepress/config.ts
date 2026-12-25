@@ -55,6 +55,7 @@ export default defineConfig({
             { text: 'Modal 弹窗', link: '/components/modal' },
             { text: 'CountUp 数字滚动', link: '/components/countup' },
             { text: 'Table 表格', link: '/components/fy-table' },
+            { text: 'TablePro 整页容器', link: '/components/fy-table-pro' },
             { text: 'SearchForm 搜索表单', link: '/components/fy-search-form' },
             { text: 'useTable 数据编排', link: '/components/table' },
             { text: 'Button 按钮', link: '/components/button' },

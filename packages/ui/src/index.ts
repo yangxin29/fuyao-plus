@@ -5,15 +5,17 @@ import { FySelect } from './components/FySelect'
 import { FyModal, isDirtyValue, useFyModalForm } from './components/FyModal'
 import { FySearchForm, addFormComponent, removeFormComponent } from './components/FySearchForm'
 import { FyTable } from './components/FyTable'
+import { FyTablePro } from './components/FyTablePro'
 import { useCountUp } from './composables/useCountUp'
 import { useTable } from './composables/useTable'
 import './styles/tokens.css'
 
-export { FyButton, FyConfigProvider, FySelect, FyModal, FyTable, FySearchForm }
+export { FyButton, FyConfigProvider, FySelect, FyModal, FyTable, FyTablePro, FySearchForm }
 export { addFormComponent, removeFormComponent }
 export * from './components/FySelect/types'
 export * from './components/FyModal/types'
 export * from './components/FyTable/types'
+export * from './components/FyTablePro/types'
 export * from './components/FySearchForm/types'
 export { isDirtyValue, useFyModalForm, useCountUp, useTable }
 export type {
@@ -41,6 +43,7 @@ export default {
     app.component('FySelect', FySelect)
     app.component('FyModal', FyModal)
     app.component('FyTable', FyTable)
+    app.component('FyTablePro', FyTablePro)
     app.component('FySearchForm', FySearchForm)
   },
 }
