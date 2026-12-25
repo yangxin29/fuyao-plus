@@ -94,7 +94,7 @@ addFormComponent('SupplierPicker', MySupplierPicker) // 注册（覆盖同名内
 | `row-props` | 透传给 `el-row` 的属性（如 `gutter`） | `Record<string, unknown>` | — |
 | `label-width` | 标签宽度 | `string \| number` | — |
 | `collapsible` | 是否可折叠 | `boolean` | `true` |
-| `collapsed-count` | 折叠时可见字段数；缺省按首行容量 `Math.floor(24 / span)` | `number` | 首行容量 |
+| `collapsed-count` | 折叠时可见字段数；缺省 = 首行容量 − 1（为操作区预留一格；按钮组已收紧，一格即可容纳「查询/重置/展开」与字段同行）；显式大于一行容量时不折叠 | `number` | 首行容量 − 1 |
 | `default-expanded` | 默认是否展开 | `boolean` | `false` |
 | `submit-on-enter` | 输入框回车即查询 | `boolean` | `false` |
 | `field-map-to-time` | 区间字段拆成两个参数：`[区间字段, [起始 key, 结束 key], 格式?]` | `FyFieldMapToTime` | — |
@@ -143,9 +143,9 @@ addFormComponent('SupplierPicker', MySupplierPicker) // 注册（覆盖同名内
 
 | 方法 | 说明 |
 | :--- | :--- |
-| `getFieldsValue()` | 取值（已应用 `fieldMapToTime` 拆分） |
+| `getFieldsValue()` | 取值（已应用 `fieldMapToTime` 拆分；剔除 `ifShow` 隐藏字段的旧值） |
 | `setFieldsValue(values)` | 赋值（合并进模型） |
-| `resetFields()` | 重置到默认值并清校验 |
+| `resetFields()` | 全部字段（含 `ifShow` 隐藏 / 折叠收起）重置到初始值（`defaultValue` + 初始 `modelValue`）并清校验 |
 | `validate()` | 校验，返回 `Promise<boolean>` |
 | `submit()` | 触发查询（校验 + emit `search`） |
 | `toggleExpand()` | 切换展开 / 收起 |
@@ -156,6 +156,11 @@ addFormComponent('SupplierPicker', MySupplierPicker) // 注册（覆盖同名内
 - **不做动态增删表单项**：`updateSchema` / `append` / `remove` 砍出 v1，`ifShow` 已覆盖绝大多数动态显隐需求。
 - **不内置业务控件**：任何领域选择器都经 `addFormComponent` 由宿主注入，库保持通用、自包含、零业务耦合。
 - **空值剔除在容器不在表单**：本组件只负责「塑形 values」（`fieldMapToTime` 拆分），是否剔除空值属上层（如列表容器）职责。
+- **隐藏即不参与查询**：`ifShow=false` 的字段不进 `getFieldsValue()` / `search`；「折叠收起」不算隐藏，其值仍参与查询。
+
+## 已知限制
+
+- **混合 / 响应式栅格下布局为估算**：折叠条数与操作列宽度都按单一 `baseColProps.span` 推算。若各字段 `colProps.span` 不一致、或使用响应式栅格（`xs / sm / md` 等），折叠位置与操作列对齐可能不准——这类场景建议统一 `span` 或显式传 `collapsed-count`。
 
 ## 主题与国际化
 

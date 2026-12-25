@@ -45,13 +45,23 @@ function initModel(): Record<string, any> {
   if (props.modelValue) Object.assign(m, props.modelValue)
   return m
 }
-const model = reactive<Record<string, any>>(initModel())
+const initialModel = initModel()
+const model = reactive<Record<string, any>>({ ...initialModel })
 
-/** 宿主整体替换 modelValue 时同步进内部（引用变化，非深比较，避免回声） */
+/** 宿主整体替换 modelValue 时同步进内部；逐 key 引用比较，内容一致则跳过（防回声/潜在循环） */
 watch(
   () => props.modelValue,
   (mv) => {
-    if (mv && mv !== model) Object.assign(model, mv)
+    if (!mv) return
+    const keys = new Set([...Object.keys(mv), ...Object.keys(model)])
+    let same = true
+    for (const k of keys) {
+      if (model[k] !== mv[k]) {
+        same = false
+        break
+      }
+    }
+    if (!same) Object.assign(model, mv)
   },
 )
 
@@ -64,29 +74,48 @@ function setVal(field: string, value: unknown): void {
 function ctxOf(f: FySearchField): FyRenderCtx {
   return { field: f.field, model, value: model[f.field] }
 }
-const visibleFields = computed(() =>
-  props.fields.filter((f) => (typeof f.ifShow === 'function' ? !!f.ifShow(ctxOf(f)) : f.ifShow !== false)),
-)
+/** 逻辑隐藏：ifShow=false（折叠收起不算隐藏，仍参与查询） */
+function isHidden(f: FySearchField): boolean {
+  return typeof f.ifShow === 'function' ? !f.ifShow(ctxOf(f)) : f.ifShow === false
+}
+const visibleFields = computed(() => props.fields.filter((f) => !isHidden(f)))
 const effectiveSpan = computed(() => props.baseColProps?.span ?? 6)
-const collapsedCountNum = computed(
-  () => props.collapsedCount ?? Math.max(1, Math.floor(24 / effectiveSpan.value)),
-)
+const perRow = computed(() => Math.max(1, Math.floor(24 / effectiveSpan.value)))
+// 折叠时给操作区预留一格（按钮组已收紧，一格即可容纳 查询/重置/展开 同行不掉行）
+const collapsedCountNum = computed(() => {
+  if (props.collapsedCount != null) return props.collapsedCount
+  return Math.max(1, perRow.value - 1)
+})
+// 字段超过一行容量才折叠；折叠态已显示全部（collapsedCount 显式偏大）时不出展开按钮
 const showToggle = computed(
-  () => props.collapsible && visibleFields.value.length > collapsedCountNum.value,
+  () =>
+    props.collapsible &&
+    visibleFields.value.length > perRow.value &&
+    visibleFields.value.length > collapsedCountNum.value,
 )
 const showList = computed(() => {
-  if (!props.collapsible || expanded.value) return visibleFields.value
+  if (!props.collapsible || expanded.value || !showToggle.value) return visibleFields.value
   return visibleFields.value.slice(0, collapsedCountNum.value)
 })
 const gutter = computed(() => (props.rowProps?.gutter as number | undefined) ?? 16)
 
+function colSpanOf(f: FySearchField): number {
+  return f.colProps?.span ?? f.span ?? props.baseColProps?.span ?? 6
+}
 function colAttrs(f: FySearchField): Record<string, unknown> {
-  const span = f.colProps?.span ?? f.span ?? props.baseColProps?.span ?? 6
-  return { ...(props.baseColProps ?? {}), ...(f.colProps ?? {}), span }
+  return { ...(props.baseColProps ?? {}), ...(f.colProps ?? {}), span: colSpanOf(f) }
 }
-function actionColAttrs(): Record<string, unknown> {
-  return { ...(props.baseColProps ?? {}), span: effectiveSpan.value }
-}
+/**
+ * 操作列占满「最后一行剩余栅格」并右对齐。
+ * 折叠时上面已预留一格，故此处能跟在最后一个字段后面同行、按钮贴右；
+ * 字段恰好占满一行（mod 0）时操作列独占一行（span 24）仍右对齐。
+ */
+const actionColBind = computed<Record<string, unknown>>(() => {
+  const total = showList.value.reduce((sum, f) => sum + colSpanOf(f), 0)
+  const mod = total % 24
+  const span = mod === 0 ? 24 : 24 - mod
+  return { ...(props.baseColProps ?? {}), span }
+})
 
 // —— 控件解析 ——
 function resolveComp(f: FySearchField): unknown {
@@ -97,10 +126,27 @@ function resolveProps(f: FySearchField): Record<string, unknown> {
   if (typeof cp === 'function') return cp(ctxOf(f)) ?? {}
   return cp ?? {}
 }
-/** 函数式渲染控件：包成无状态函数式组件供 :is 使用 */
-function renderNode(f: FySearchField) {
-  return () => f.render?.(ctxOf(f))
+/**
+ * 函数式渲染控件：包成无状态函数式组件供 :is 使用。
+ * 必须缓存稳定引用——若每次渲染都返回新函数，:is 会把它当作不同组件而销毁重建，
+ * 导致控件闪烁/上下跳动、输入型 render 控件失焦。同一字段同一对象复用同一组件，仅原地 patch。
+ */
+const renderCompCache = new Map<string, { src: FySearchField; comp: () => unknown }>()
+function renderNode(f: FySearchField): () => unknown {
+  const hit = renderCompCache.get(f.field)
+  if (hit && hit.src === f) return hit.comp
+  const comp = () => f.render?.(ctxOf(f))
+  renderCompCache.set(f.field, { src: f, comp })
+  return comp
 }
+// 字段从 schema 移除时清理缓存，避免只增不减
+watch(
+  () => props.fields,
+  (fs) => {
+    const names = new Set(fs.map((f) => f.field))
+    for (const k of renderCompCache.keys()) if (!names.has(k)) renderCompCache.delete(k)
+  },
+)
 
 // —— 校验规则（表单级，按 prop 建映射，EP 最可靠的校验路径） ——
 function fieldRules(f: FySearchField): FormItemRule[] | undefined {
@@ -135,6 +181,10 @@ function formatDateValue(v: unknown, pattern: string): string {
 }
 function getFieldsValue(): Record<string, any> {
   const out: Record<string, any> = { ...model }
+  // 剔除逻辑隐藏字段的旧值（隐藏不参与查询）
+  for (const f of props.fields) {
+    if (isHidden(f)) delete out[f.field]
+  }
   for (const [rangeKey, [startKey, endKey], fmt] of props.fieldMapToTime ?? []) {
     const val = out[rangeKey]
     if (Array.isArray(val)) {
@@ -171,7 +221,13 @@ function onReset(): void {
   emit('reset')
 }
 function resetFields(): void {
-  formRef.value?.resetFields()
+  // 统一恢复到初始值（defaultValue + 初始 modelValue 快照）。
+  // 不依赖 EP resetFields——它对 ifShow 隐藏 / 折叠收起而未挂载的 form-item 无效，会残留旧值。
+  for (const f of props.fields) {
+    const iv = initialModel[f.field]
+    model[f.field] = Array.isArray(iv) ? [...iv] : iv
+  }
+  formRef.value?.clearValidate?.()
   emit('update:modelValue', { ...model })
 }
 function setFieldsValue(values: Record<string, any>): void {
@@ -243,7 +299,7 @@ defineExpose<FySearchFormExpose>({
 
       <el-col
         v-if="props.showActionButtonGroup || showToggle"
-        v-bind="actionColAttrs()"
+        v-bind="actionColBind"
         class="fy-search-form-action-col"
       >
         <el-form-item>
@@ -281,11 +337,20 @@ defineExpose<FySearchFormExpose>({
 .fy-search-form {
   --fy-search-form-gap: 8px;
 }
+.fy-search-form-action-col :deep(.el-form-item__content) {
+  margin-left: 0 !important;
+}
 .fy-search-form-actions {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  justify-content: flex-end;
   flex-wrap: wrap;
+  width: 100%;
   gap: var(--fy-search-form-gap);
+}
+/* 去掉 Element Plus 相邻按钮默认 12px 外边距，间距统一由 gap 控制，操作区更紧凑 */
+.fy-search-form-actions :deep(.el-button + .el-button) {
+  margin-left: 0;
 }
 .fy-search-form-toggle-icon {
   margin-left: 2px;

@@ -106,10 +106,11 @@ describe('FySearchForm', () => {
       label: `字段${i}`,
       component: 'Input' as const,
     }))
-    const w = mountForm({ fields, baseColProps: { span: 6 } }) // collapsedCount = 24/6 = 4
+    const w = mountForm({ fields, baseColProps: { span: 6 } }) // 折叠为操作区预留一格：24/6 - 1 = 3
     await flush()
-    // 折叠：4 字段 + 操作列
-    expect(w.findAllComponents(ElFormItem)).toHaveLength(5)
+    // 折叠：3 字段 + 操作列（查询/重置/展开与字段同行，展开不掉行）
+    expect(w.findAllComponents(ElFormItem)).toHaveLength(4)
+    expect(w.text()).not.toContain('字段3')
     expect(w.text()).not.toContain('字段5')
     const toggle = w.findAllComponents(ElButton).find((b) => b.text().includes('展开'))
     expect(toggle).toBeTruthy()
@@ -228,5 +229,46 @@ describe('FySearchForm', () => {
     await flush()
     expect(w.findAllComponents(ElButton)).toHaveLength(0)
     expect(w.findAllComponents(ElFormItem)).toHaveLength(1)
+  })
+
+  it('ifShow 隐藏字段不参与查询，且重置把隐藏/可见字段都回默认', async () => {
+    const fields: FySearchField[] = [
+      { field: 'type', component: 'Input', defaultValue: 'account' },
+      { field: 'account', component: 'Input', defaultValue: 'a0', ifShow: (ctx) => ctx.model.type === 'account' },
+      { field: 'mcc', component: 'Input', defaultValue: 'm0', ifShow: (ctx) => ctx.model.type === 'merchant' },
+    ]
+    const w = mountForm({ fields, collapsible: false })
+    await flush()
+    // 初始 type=account → mcc 隐藏，不下发
+    let v = api(w).getFieldsValue()
+    expect(v).toMatchObject({ type: 'account', account: 'a0' })
+    expect(v).not.toHaveProperty('mcc')
+    // 改值并切到 merchant → account 隐藏不下发、mcc 可见
+    api(w).setFieldsValue({ account: 'aX', mcc: 'mX', type: 'merchant' })
+    await flush()
+    v = api(w).getFieldsValue()
+    expect(v).not.toHaveProperty('account')
+    expect(v.mcc).toBe('mX')
+    // 重置 → 全部回初始；type 回 account，mcc 又隐藏
+    api(w).resetFields()
+    await flush()
+    v = api(w).getFieldsValue()
+    expect(v.type).toBe('account')
+    expect(v.account).toBe('a0')
+    expect(v).not.toHaveProperty('mcc')
+    // 关键：隐藏的 mcc 也被重置回默认（EP resetFields 做不到，会残留 mX）
+    api(w).setFieldsValue({ type: 'merchant' })
+    await flush()
+    expect(api(w).getFieldsValue().mcc).toBe('m0')
+  })
+
+  it('显式 collapsedCount 大于一行容量时不出展开按钮', async () => {
+    const fields: FySearchField[] = Array.from({ length: 6 }, (_, i) => ({ field: `f${i}`, component: 'Input' as const }))
+    const w = mountForm({ fields, baseColProps: { span: 6 }, collapsedCount: 10 })
+    await flush()
+    // 折叠态已显示全部（6 ≤ 10），不应有展开/收起按钮
+    const toggle = w.findAllComponents(ElButton).find((b) => b.text().includes('展开') || b.text().includes('收起'))
+    expect(toggle).toBeUndefined()
+    expect(w.findAllComponents(ElFormItem)).toHaveLength(7) // 6 字段 + 操作列
   })
 })
