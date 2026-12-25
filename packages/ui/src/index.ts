@@ -2,10 +2,20 @@ import type { App } from 'vue'
 import { FyButton } from './components/FyButton'
 import { FyConfigProvider } from './components/FyConfigProvider'
 import { FySelect } from './components/FySelect'
+import { FyModal, isDirtyValue, useFyModalForm } from './components/FyModal'
+import { useCountUp } from './composables/useCountUp'
 import './styles/tokens.css'
 
-export { FyButton, FyConfigProvider, FySelect }
+export { FyButton, FyConfigProvider, FySelect, FyModal }
 export * from './components/FySelect/types'
+export * from './components/FyModal/types'
+export { isDirtyValue, useFyModalForm, useCountUp }
+export type {
+  UseCountUpOptions,
+  UseCountUpReturn,
+  FyCountUpEasing,
+} from './composables/useCountUp'
+export type { FyDirtyOptions, FyModalForm } from './components/FyModal'
 export * from './locales'
 // 内置语言包同时从主入口导出（子路径 @fuyao-plus/ui/locale/* 亦可按需引入）
 export { default as zhCn } from './locales/zh-cn'
@@ -17,5 +27,6 @@ export default {
     app.component('FyButton', FyButton)
     app.component('FyConfigProvider', FyConfigProvider)
     app.component('FySelect', FySelect)
+    app.component('FyModal', FyModal)
   },
 }

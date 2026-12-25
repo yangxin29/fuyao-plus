@@ -16,6 +16,14 @@ export interface FyLocaleMessages {
   button: {
     loading: string
   }
+  modal: {
+    ok: string
+    cancel: string
+    closeConfirmTitle: string
+    closeConfirmMessage: string
+    closeConfirmOk: string
+    closeConfirmCancel: string
+  }
 }
 
 export interface FyLocale {

@@ -149,16 +149,15 @@ async function onOptionClick(item: FySelectOption) {
   nextTick(() => selectRef.value?.blur())
 }
 
-function onStandardChange(val: unknown) {
+async function onStandardChange(val: unknown) {
   // table 模式走 onOptionClick,这里不处理
   if (tableConfig.value) return
 
   if (props.option?.beforeUpdate) {
     const item = displayList.value.find((i) => getValue(i) === val)
-    const result = props.option.beforeUpdate(val, props.modelValue, item)
-    if (result === false || result instanceof Promise) {
-      return
-    }
+    // 必须 await:异步 beforeUpdate 返回 Promise 时,旧实现会误判为拦截而丢弃选择
+    const pass = await props.option.beforeUpdate(val, props.modelValue, item)
+    if (!pass) return
   }
   emit('update:modelValue', val)
   emit('change', val)

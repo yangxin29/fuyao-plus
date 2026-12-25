@@ -16,4 +16,9 @@
   --fy-bg-color: var(--el-bg-color, #ffffff);
   --fy-radius: var(--el-border-radius-base, 4px);
   --fy-font-size: var(--el-font-size-base, 14px);
+
+  /* FyModal */
+  --fy-modal-divider: var(--el-border-color-lighter, #e2eaee);
+  --fy-modal-radius: 8px;
+  --fy-modal-body-max-height: calc(80vh - 110px);
 }

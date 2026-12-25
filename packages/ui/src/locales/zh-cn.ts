@@ -16,6 +16,14 @@ const zhCn: FyLocale = {
     button: {
       loading: '加载中...',
     },
+    modal: {
+      ok: '保存',
+      cancel: '取消',
+      closeConfirmTitle: '温馨提示',
+      closeConfirmMessage: '您有内容尚未保存，确定关闭吗？',
+      closeConfirmOk: '仍然关闭',
+      closeConfirmCancel: '继续编辑',
+    },
   },
 }
 

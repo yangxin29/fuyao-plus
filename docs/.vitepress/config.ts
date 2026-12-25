@@ -52,6 +52,8 @@ export default defineConfig({
           text: '组件',
           items: [
             { text: 'Select 选择器', link: '/components/select' },
+            { text: 'Modal 弹窗', link: '/components/modal' },
+            { text: 'CountUp 数字滚动', link: '/components/countup' },
             { text: 'Button 按钮', link: '/components/button' },
           ],
         },

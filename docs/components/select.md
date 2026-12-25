@@ -73,6 +73,8 @@ const i18nApi = [
 
 `virtual` 为 `true` 时改用 `el-select-v2`，只渲染可视区域节点，万级选项仍流畅。
 
+> ⚠️ **虚拟模式不支持 `pagination` 滚动翻页**：`el-select-v2` 的下拉容器与标准模式不同，滚动到底的监听未接入。需要滚动分页时请**不要**同时开 `virtual`（用标准模式 + `pagination`）；大数据量若无需分页，直接 `virtual` 渲染静态 `options` 即可。
+
 <Demo title="虚拟滚动（10000 条）" :code="VirtualSrc"><Virtual /></Demo>
 <ApiTable :rows="virtualApi" />
 
@@ -110,7 +112,7 @@ const i18nApi = [
 | `fieldMap` | `{ labelKey, valueKey, labelMergeKeys?, labelMergeSeparator? }`，`labelKey` 支持数组多级路径 |
 | `searchKey` | 远程搜索关键字字段名，默认 `keyword` |
 | `cache` | `{ key, ttl? }`，同 key 命中缓存不重复请求 |
-| `pagination` | `{ pageSize?, scrollLoad? }`，滚动到底自动加载下一页 |
+| `pagination` | `{ pageSize?, scrollLoad? }`，滚动到底自动加载下一页（仅标准模式，**虚拟模式不支持**） |
 | `spareData` | API 失败时的兜底数据 |
 | `table` | 多列表格下拉配置 |
 | `relation` | `{ mapping, target }` 选中后联动回填外部对象 |

@@ -16,6 +16,14 @@ const en: FyLocale = {
     button: {
       loading: 'Loading...',
     },
+    modal: {
+      ok: 'Save',
+      cancel: 'Cancel',
+      closeConfirmTitle: 'Notice',
+      closeConfirmMessage: 'You have unsaved changes. Close anyway?',
+      closeConfirmOk: 'Close anyway',
+      closeConfirmCancel: 'Keep editing',
+    },
   },
 }
 

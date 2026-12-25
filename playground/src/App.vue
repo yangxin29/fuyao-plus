@@ -1,99 +1,219 @@
 <script setup lang="ts">
-import { FyButton, FyConfigProvider, FySelect, en, zhCn } from '@fuyao-plus/ui'
-import { formatMoney } from '@fuyao-plus/utils'
-import { ref } from 'vue'
+import { FyConfigProvider, en, zhCn } from '@fuyao-plus/ui'
+import { computed, ref } from 'vue'
+import { demos } from './demos'
 
+// ---- 全局：语言 / 主题（对所有 demo 生效） ----
 const locale = ref(zhCn)
 const primary = ref('#07c160')
-
-// FySelect 演示
-const goods = ref<string | number>()
-const staticOptions = [
-  { name: '苹果', code: 1, stock: 0 },
-  { name: '香蕉', code: 2, stock: 5 },
-  { name: '橙子', code: 3, stock: 0 },
+const themes = [
+  { color: '#07c160', name: '微信绿' },
+  { color: '#409eff', name: '经典蓝' },
+  { color: '#f56c6c', name: '热情红' },
+  { color: '#7c5cff', name: '优雅紫' },
 ]
-// 模拟远程接口：按 keyword 过滤 + 300ms 延迟
-function mockApi(params: Record<string, unknown>) {
-  const kw = String(params.keyword ?? '')
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve(staticOptions.filter((i) => !kw || i.name.includes(kw)))
-    }, 300)
-  })
-}
-
 // 只改宿主的 --el-color-primary，库内 --fy-* 回落自动跟随 → 实时换肤
 function setTheme(color: string) {
   primary.value = color
   document.documentElement.style.setProperty('--el-color-primary', color)
 }
+
+// ---- 导航（数据来自 demos 注册表，加组件无需改本文件） ----
+const active = ref(demos[0].key)
+const activeDemo = computed(() => demos.find(d => d.key === active.value) ?? demos[0])
 </script>
 
 <template>
   <FyConfigProvider :locale="locale">
-    <div class="page">
-      <h2>Fuyao UI Playground</h2>
+    <div class="app">
+      <!-- 左侧：组件导航 -->
+      <aside class="aside">
+        <div class="brand">
+          <span class="brand__dot" />
+          Fuyao UI
+        </div>
+        <nav class="nav">
+          <div
+            v-for="d in demos"
+            :key="d.key"
+            class="nav__item"
+            :class="{ 'is-active': active === d.key }"
+            @click="active = d.key"
+          >
+            {{ d.label }}
+          </div>
+        </nav>
+        <div class="aside__foot">
+          Vue 3 + Element Plus 业务组件库
+        </div>
+      </aside>
 
-      <section>
-        <h3>国际化（切换语言）</h3>
-        <button @click="locale = zhCn">中文</button>
-        <button @click="locale = en">English</button>
-        <p class="row">
-          <FyButton type="primary" loading />
-          <FyButton type="primary" :label="locale === en ? 'Submit' : '提交'" />
-        </p>
-      </section>
+      <!-- 右侧：内容区 -->
+      <main class="main">
+        <header class="topbar">
+          <h2 class="topbar__title">
+            {{ activeDemo.label }}
+          </h2>
+          <div class="topbar__ctrl">
+            <div class="seg">
+              <button :class="{ 'is-on': locale === zhCn }" @click="locale = zhCn">
+                中文
+              </button>
+              <button :class="{ 'is-on': locale === en }" @click="locale = en">
+                English
+              </button>
+            </div>
+            <div class="dots">
+              <button
+                v-for="t in themes"
+                :key="t.color"
+                class="dot"
+                :class="{ 'is-on': primary === t.color }"
+                :style="{ background: t.color }"
+                :title="t.name"
+                @click="setTheme(t.color)"
+              />
+            </div>
+          </div>
+        </header>
 
-      <section>
-        <h3>主题跟随宿主（切换主色）</h3>
-        <button @click="setTheme('#07c160')">绿色</button>
-        <button @click="setTheme('#409eff')">蓝色</button>
-        <button @click="setTheme('#f56c6c')">红色</button>
-        <p>当前主色：{{ primary }}（观察上方 primary 按钮实时变色）</p>
-      </section>
-
-      <section>
-        <h3>FySelect（跟随上方语言 / 主题）</h3>
-        <p class="row">
-          <FySelect
-            v-model="goods"
-            style="width: 220px"
-            :options="staticOptions"
-            :option="{ fieldMap: { labelKey: 'name', valueKey: 'code' }, addDefault: true }"
-          />
-          <FySelect
-            v-model="goods"
-            style="width: 220px"
-            :option="{ api: mockApi, fieldMap: { labelKey: 'name', valueKey: 'code' }, searchKey: 'keyword' }"
-          />
-        </p>
-        <p>选中值：{{ goods }}（切换语言看 placeholder / "全部" 文案变化）</p>
-      </section>
-
-      <section>
-        <h3>@fuyao-plus/utils</h3>
-        <p>{{ formatMoney(1234567.891, { symbol: '¥' }) }}</p>
-      </section>
+        <div class="content">
+          <component :is="activeDemo.component" />
+        </div>
+      </main>
     </div>
   </FyConfigProvider>
 </template>
 
 <style scoped>
-.page {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 24px;
-  font-family: system-ui, sans-serif;
-}
-section {
-  margin-bottom: 28px;
-}
-.row {
+.app {
   display: flex;
-  gap: 12px;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--fy-text-primary, #1f2329);
+  background: var(--fy-bg-page, #f7f8fa);
 }
-button {
-  margin-right: 8px;
+
+/* 左侧导航 */
+.aside {
+  display: flex;
+  flex-direction: column;
+  width: 220px;
+  flex-shrink: 0;
+  background: var(--el-bg-color, #fff);
+  border-right: 1px solid var(--fy-divider, #eceef1);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 20px;
+  font-size: 17px;
+  font-weight: 700;
+}
+.brand__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  background: var(--el-color-primary);
+}
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 12px;
+}
+.nav__item {
+  padding: 10px 14px;
+  font-size: 14px;
+  color: var(--fy-text-secondary, #646a73);
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.15s;
+}
+.nav__item:hover {
+  color: var(--el-color-primary);
+  background: var(--el-fill-color-light, #f5f7fa);
+}
+.nav__item.is-active {
+  color: var(--el-color-primary);
+  font-weight: 600;
+  background: var(--el-color-primary-light-9, #ecf5ff);
+}
+.aside__foot {
+  margin-top: auto;
+  padding: 16px 20px;
+  font-size: 12px;
+  color: var(--fy-text-placeholder, #a8abb2);
+}
+
+/* 右侧内容 */
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 28px;
+  background: var(--el-bg-color, #fff);
+  border-bottom: 1px solid var(--fy-divider, #eceef1);
+}
+.topbar__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+.topbar__ctrl {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.seg {
+  display: inline-flex;
+  padding: 2px;
+  background: var(--el-fill-color-light, #f2f3f5);
+  border-radius: 8px;
+}
+.seg button {
+  padding: 5px 12px;
+  font-size: 13px;
+  color: var(--fy-text-secondary, #646a73);
+  cursor: pointer;
+  background: none;
+  border: none;
+  border-radius: 6px;
+}
+.seg button.is-on {
+  color: var(--el-color-primary);
+  font-weight: 600;
+  background: var(--el-bg-color, #fff);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 8%);
+}
+.dots {
+  display: inline-flex;
+  gap: 8px;
+}
+.dot {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  cursor: pointer;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--fy-divider, #dcdfe6);
+}
+.dot.is-on {
+  box-shadow: 0 0 0 2px var(--el-color-primary);
+}
+.content {
+  max-width: 860px;
+  padding: 24px 28px 48px;
 }
 </style>
