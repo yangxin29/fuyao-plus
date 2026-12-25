@@ -28,6 +28,12 @@ export interface FyLocaleMessages {
     more: string
     action: string
   }
+  form: {
+    search: string
+    reset: string
+    expand: string
+    collapse: string
+  }
 }
 
 export interface FyLocale {

@@ -28,6 +28,12 @@ const en: FyLocale = {
       more: 'More',
       action: 'Actions',
     },
+    form: {
+      search: 'Search',
+      reset: 'Reset',
+      expand: 'Expand',
+      collapse: 'Collapse',
+    },
   },
 }
 

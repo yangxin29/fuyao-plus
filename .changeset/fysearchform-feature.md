@@ -1,0 +1,5 @@
+---
+"@fuyao-plus/ui": minor
+---
+
+feat(ui): add `FySearchForm` — a schema-driven search/form engine that renders a responsive grid form from a `fields[]` config array. Built-in conditional visibility (`ifShow`, reactive against the model), collapse/expand with an auto-computed first-row capacity, range-field splitting (`fieldMapToTime`) and a three-channel cell resolution (`slot` > `render` > `component`). Ships a generic control registry (`componentMap`) with common Element Plus controls plus the in-house `FySelect` and an async `ApiTreeSelect` (race-safe, re-fetches on `params` change); any business control is added by the host via `addFormComponent`/`removeFormComponent`, so the library stays self-contained with zero business coupling. Exposes `getFieldsValue`/`setFieldsValue`/`resetFields`/`validate`/`submit`/`toggleExpand` and emits `search`/`reset`/`expand-change`/`update:modelValue`. Button labels go through the built-in locale (`fy.form.*`), theming follows the host Element Plus. It is intentionally table-agnostic and stateless — no persistence, no column settings, no dynamic add/remove schema (covered by `ifShow`).
